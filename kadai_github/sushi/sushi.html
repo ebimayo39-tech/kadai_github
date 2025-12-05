@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>寿司注文票</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        
+        #order-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .sushi-item { 
+            margin-bottom: 10px; 
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            text-align: center;
+        }
+
+        .sushi-item img {
+            width: 50px; 
+            height: 50px;
+            object-fit: cover; 
+            margin-bottom: 8px;
+            border-radius: 50%;
+        }
+        
+        .sushi-item label { 
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        #total { 
+            font-weight: bold; 
+            margin-top: 20px; 
+            border-top: 1px solid #ccc; 
+            padding-top: 10px; 
+        }
+        
+        #confirm-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50; 
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            #order-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍣 寿司 注文票</h1>
+
+    <form id="order-form">
+        <div class="sushi-item">
+            <img src="images/maguro.png" alt="マグロ"> <label>マグロ (¥150)</label>
+            <input type="number" class="quantity" data-price="150" data-name="マグロ" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/salmon.png" alt="サーモン"> <label>サーモン (¥120)</label>
+            <input type="number" class="quantity" data-price="120" data-name="サーモン" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/ebi.png" alt="エビ"> <label>エビ (¥100)</label>
+            <input type="number" class="quantity" data-price="100" data-name="エビ" value="0" min="0"> 貫
+        </div>
+
+        <div class="sushi-item">
+            <img src="images/ikura.png" alt="イクラ"> <label>イクラ (¥200)</label>
+            <input type="number" class="quantity" data-price="200" data-name="イクラ" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/hamachi.png" alt="ハマチ"> <label>ハマチ (¥180)</label>
+            <input type="number" class="quantity" data-price="180" data-name="ハマチ" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/tako.png" alt="タコ"> <label>タコ (¥110)</label>
+            <input type="number" class="quantity" data-price="110" data-name="タコ" value="0" min="0"> 貫
+        </div>
+
+        <div class="sushi-item">
+            <img src="images/aji.png" alt="アジ"> <label>アジ (¥130)</label>
+            <input type="number" class="quantity" data-price="130" data-name="アジ" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/hotate.png" alt="ホタテ"> <label>ホタテ (¥220)</label>
+            <input type="number" class="quantity" data-price="220" data-name="ホタテ" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/anago.png" alt="穴子"> <label>穴子 (¥250)</label>
+            <input type="number" class="quantity" data-price="250" data-name="穴子" value="0" min="0"> 貫
+        </div>
+        
+        <div class="sushi-item">
+            <img src="images/tamago.png" alt="玉子"> <label>玉子 (¥80)</label>
+            <input type="number" class="quantity" data-price="80" data-name="玉子" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/kappamaki.png" alt="かっぱ巻き"> <label>かっぱ巻き (¥100)</label>
+            <input type="number" class="quantity" data-price="100" data-name="かっぱ巻き" value="0" min="0"> 貫
+        </div>
+        <div class="sushi-item">
+            <img src="images/tekkamaki.png" alt="鉄火巻き"> <label>鉄火巻き (¥170)</label>
+            <input type="number" class="quantity" data-price="170" data-name="鉄火巻き" value="0" min="0"> 貫
+        </div>
+    </form>
+
+    <hr>
+
+    <div id="total">
+        合計金額: <span id="total-amount">0</span> 円
+    </div>
+    
+    <button id="confirm-button">注文を確定する</button>
+
+    <script src="order.js"></script>
+
+</body>
+</html>

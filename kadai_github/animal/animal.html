@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ペットショップ大脱走！</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        #game-info {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        #animal-area {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+         /* ドラッグ対象の動物   */
+        .animal {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border: 3px solid #333;
+            border-radius: 10px;
+            cursor: grab;
+            transition: transform 0.1s, opacity 0.3s;
+            user-select: none;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+            /* 動物画像本体 */
+            .animal img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+            .animal:active {
+                cursor: grabbing;
+            }
+
+        .dragging {
+            opacity: 0.5;
+            cursor: grabbing !important;
+        }
+
+        #cases-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            transition: opacity 0.3s;
+        }
+
+        /* ドロップ先のケース */
+        .case {
+            width: 120px;
+            height: 120px;
+            background-color: #ddd;
+            border: 2px dashed #999;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+            /* ドロップ可能状態の視覚効果 */
+            .case.drag-over {
+                background-color: #c9e0ff;
+                border-color: #007bff;
+            }
+
+        /* フィードバックメッセージ */
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            height: 20px;
+        }
+
+        /*  ゲームオーバー画面 */
+        #game-over-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+            #game-over-screen h2 {
+                font-size: 3.5em;
+                margin-bottom: 25px;
+                color: #ffcc00;
+            }
+
+            #game-over-screen p {
+                font-size: 1.8em;
+                margin-bottom: 50px;
+            }
+
+            #game-over-screen button {
+                padding: 18px 35px;
+                font-size: 1.6em;
+                cursor: pointer;
+                border: none;
+                border-radius: 8px;
+                background-color: #e65252;
+                color: white;
+                font-weight: bold;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+                transition: background-color 0.2s;
+            }
+
+                #game-over-screen button:hover {
+                    background-color: #cc4747;
+                }
+    </style>
+</head>
+<body>
+
+    <h1>ペットショップ大脱走！</h1>
+
+    <div id="game-info">
+        スコア: <span id="score">0</span> / 15<br>
+        残り時間: <span id="timer-display">3.00</span> 秒
+    </div>
+
+    <div id="animal-area">
+    </div>
+
+    <div id="feedback"></div>
+
+    <div id="cases-area">
+        <div id="dog-case" class="case" data-type="dog">犬ケース</div>
+        <div id="cat-case" class="case" data-type="cat">猫ケース</div>
+        <div id="hamster-case" class="case" data-type="hamster">ハムスターケース</div>
+        <div id="bird-case" class="case" data-type="bird">鳥ケース</div>
+        <div id="lizard-case" class="case" data-type="lizard">とかげケース</div>
+    </div>
+
+    <button id="start-button" onclick="startGame()" style="margin-top: 30px; padding: 10px 20px; font-size: 1.1em; cursor: pointer;">
+        ゲーム開始
+    </button>
+
+    <div id="game-over-screen">
+        <h2 id="game-over-message"></h2>
+        <p>最終スコア: <span id="final-score">0</span> / 15</p>
+        <button onclick="hideGameOverScreen(); startGame()">
+            再チャレンジ！
+        </button>
+    </div>
+
+
+    <script>
+        const animalsData = [
+            { type: 'dog', image: 'images/dog.jpg', name: '犬' },
+            { type: 'cat', image: 'images/cat.jpg', name: '猫' },
+            { type: 'hamster', image: 'images/hamster.jpg', name: 'ハムスター' },
+            { type: 'bird', image: 'images/bird.jpg', name: '鳥' }, 
+            { type: 'lizard', image: 'images/lizard.jpg', name: 'とかげ' }
+        ];
+
+        // 制限時間などの定数
+        const TIME_LIMIT = 3000;
+        const SECONDS_LIMIT = 3;
+        const goal = 15;
+
+        // 変数とDOM要素の取得
+        let score = 0;
+        let timer = null;
+        let intervalTimer = null;
+        let startTime = 0;
+        let isGameActive = false;
+
+        const animalArea = document.getElementById('animal-area');
+        const scoreDisplay = document.getElementById('score');
+        const timerDisplay = document.getElementById('timer-display');
+        const feedback = document.getElementById('feedback');
+        const cases = document.querySelectorAll('.case');
+        const casesArea = document.getElementById('cases-area');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const gameOverMessage = document.getElementById('game-over-message');
+        const finalScoreDisplay = document.getElementById('final-score');
+        const startButton = document.getElementById('start-button');
+
+
+        // ケースのランダム配置用関数
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function rearrangeCases() {
+            casesArea.style.opacity = 0;
+            const caseElements = Array.from(cases);
+            shuffleArray(caseElements);
+            casesArea.innerHTML = '';
+            caseElements.forEach(caseElement => {
+                casesArea.appendChild(caseElement);
+            });
+        }
+        // 1. ゲームの開始と動物の出現 // 
+
+        function startGame() {
+            if (isGameActive) return;
+            startButton.disabled = true;
+            isGameActive = true;
+            score = 0;
+            scoreDisplay.textContent = score;
+            timerDisplay.textContent = SECONDS_LIMIT.toFixed(2);
+            feedback.textContent = 'ドラッグしたままケースに入れよう！';
+
+            hideGameOverScreen();
+
+            rearrangeCases();
+
+            spawnAnimal();
+        }
+
+        function getRandomAnimal() {
+            const randomIndex = Math.floor(Math.random() * animalsData.length);
+            return animalsData[randomIndex];
+        }
+
+        function spawnAnimal() {
+            if (score >= goal) {
+                endGame(true, '🌟 全員捕獲完了！ 🌟');
+                return;
+            }
+
+            casesArea.style.opacity = 1;
+
+            clearTimeout(timer);
+            clearInterval(intervalTimer);
+
+            const animal = getRandomAnimal();
+
+            const animalElement = document.createElement('div');
+            animalElement.className = 'animal';
+
+            const imgElement = document.createElement('img');
+            imgElement.src = animal.image; 
+            imgElement.alt = animal.name;
+            animalElement.appendChild(imgElement);
+
+            animalElement.draggable = true;
+            animalElement.dataset.type = animal.type; 
+
+            animalElement.addEventListener('dragstart', dragStart);
+            animalElement.addEventListener('dragend', dragEnd);
+
+            // すでに動物が残っている場合は削除 
+            const existingAnimal = animalArea.querySelector('.animal');
+            if (existingAnimal) {
+                existingAnimal.remove();
+            }
+
+            animalArea.appendChild(animalElement);
+
+            startRoundTimer();
+        }
+
+        // 2. タイマー処理         // 
+
+        function updateTimerDisplay() {
+            const elapsedTime = (new Date().getTime() - startTime) / 1000;
+            const remaining = Math.max(0, SECONDS_LIMIT - elapsedTime).toFixed(2);
+            timerDisplay.textContent = remaining;
+
+            if (remaining === '0.00') {
+                clearInterval(intervalTimer);
+            }
+        }
+
+        function startRoundTimer() {
+            startTime = new Date().getTime();
+            timerDisplay.style.color = 'black';
+            updateTimerDisplay();
+
+            intervalTimer = setInterval(updateTimerDisplay, 100);
+
+            timer = setTimeout(() => {
+                clearInterval(intervalTimer);
+                endGame(false, '逃げられた... ⏰');
+            }, TIME_LIMIT);
+        }
+
+        // 3. ドラッグ＆ドロップ処理
+
+        function dragStart(e) {
+            // ドラッグ中の要素のデータを設定
+            e.dataTransfer.setData('text/plain', e.target.closest('.animal').dataset.type);
+            e.target.classList.add('dragging');
+        }
+
+        function dragEnd(e) {
+            e.target.classList.remove('dragging');
+        }
+
+        cases.forEach(caseElement => {
+            caseElement.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                caseElement.classList.add('drag-over');
+            });
+
+            caseElement.addEventListener('dragleave', (e) => {
+                caseElement.classList.remove('drag-over');
+            });
+
+            caseElement.addEventListener('drop', handleDrop);
+        });
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+
+            if (!isGameActive) return;
+
+            // dataTransferから、dragStartで設定した動物タイプを取得
+            const droppedAnimalType = e.dataTransfer.getData('text/plain');
+            const caseType = e.currentTarget.dataset.type;
+
+            if (droppedAnimalType === caseType) {
+                // 🎉 正解 🎉
+                clearTimeout(timer);
+                clearInterval(intervalTimer);
+
+                score++;
+                scoreDisplay.textContent = score;
+                timerDisplay.textContent = '---';
+                feedback.textContent = '✅ 正解！';
+
+                rearrangeCases();
+
+                // ドラッグされていた動物要素を明示的に削除することで、次の生成を可能にする
+                const currentAnimal = animalArea.querySelector('.animal');
+                if (currentAnimal) {
+                    currentAnimal.remove(); // DOMから要素を削除
+                }
+
+                setTimeout(spawnAnimal, 300);
+            } else {
+                // ❌ 不正解 ❌
+                clearTimeout(timer);
+                clearInterval(intervalTimer);
+
+                endGame(false, 'しまった！間違ったケースに入れてしまった... ❌');
+            }
+        }
+
+        // 4. ゲーム終了処理 
+
+        function endGame(isClear, message) {
+            isGameActive = false;
+            animalArea.innerHTML = '';
+            clearTimeout(timer);
+            clearInterval(intervalTimer);
+            timerDisplay.textContent = '---';
+            startButton.disabled = false;
+
+            gameOverMessage.textContent = message;
+            finalScoreDisplay.textContent = score;
+
+            casesArea.style.opacity = 1;
+
+            if (isClear) {
+                feedback.textContent = 'お疲れ様！';
+            } else {
+                feedback.textContent = 'もう一度やる？';
+                timerDisplay.style.color = 'red';
+            }
+
+            showGameOverScreen();
+        }
+
+        function showGameOverScreen() {
+            gameOverScreen.style.display = 'flex';
+        }
+
+        function hideGameOverScreen() {
+            gameOverScreen.style.display = 'none';
+            timerDisplay.style.color = 'black';
+        }
+    </script>
+</body>
+</html>
