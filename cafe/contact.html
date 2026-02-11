@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT | THE ROASTERY</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+                color: var(--primary-color);
+            }
+
+            .form-group input, .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #eee;
+                border-radius: 6px;
+                background: #fafafa;
+                font-size: 1rem;
+                transition: 0.3s;
+            }
+
+                .form-group input:focus, .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--accent-color);
+                    background: #fff;
+                }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+            .submit-btn:hover {
+                background: var(--accent-color);
+                transform: translateY(-2px);
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">THE ROASTERY</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="menu.html">MENU</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <div class="section-title">
+            <h2>CONTACT</h2>
+            <p>お問い合わせ</p>
+        </div>
+
+        <div class="contact-box">
+            <form>
+                <div class="form-group">
+                    <label>NAME</label>
+                    <input type="text" placeholder="お名前">
+                </div>
+                <div class="form-group">
+                    <label>EMAIL</label>
+                    <input type="email" placeholder="メールアドレス">
+                </div>
+                <div class="form-group">
+                    <label>MESSAGE</label>
+                    <textarea rows="5" placeholder="ご質問、ご要望など"></textarea>
+                </div>
+                <button type="button" class="submit-btn">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 THE ROASTERY</p></footer>
+</body>
+</html>

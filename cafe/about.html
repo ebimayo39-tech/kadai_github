@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT | THE ROASTERY</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+
+            .about-row:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+
+        .about-img {
+            flex: 1;
+            height: 450px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+            .about-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .about-text {
+            flex: 1;
+        }
+
+            .about-text h3 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+                color: var(--primary-color);
+                position: relative;
+                display: inline-block;
+            }
+
+        @media (max-width: 768px) {
+            .about-row, .about-row:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .about-img {
+                height: 300px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">THE ROASTERY</div>
+        <nav><ul><li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="menu.html">MENU</a></li><li><a href="contact.html">CONTACT</a></li></ul></nav>
+    </header>
+    <section>
+        <div class="section-title"><h2>OUR STORY</h2><p>こだわりの背景</p></div>
+        <div class="about-row">
+            <div class="about-img"><img src="images/cofe.jpg" alt="Roasting"></div>
+            <div class="about-text">
+                <h3>自家焙煎への情熱</h3>
+                <p>世界各地の小規模農園から直接買い付けた豆を、その日のコンディションに合わせて丁寧に焙煎。鮮度の高い一杯をお約束します。</p>
+            </div>
+        </div>
+        <div class="about-row">
+            <div class="about-img"><img src="images/room.jpg" alt="Internal"></div>
+            <div class="about-text">
+                <h3>静寂を楽しむ空間</h3>
+                <p>都会の喧騒から離れ、読書をしたり、物思いに耽ったり。木の温もりに包まれた空間で、あなただけの心地よい時間を。</p>
+            </div>
+        </div>
+    </section>
+    <footer><p>&copy; 2026 THE ROASTERY</p></footer>
+</body>
+</html>

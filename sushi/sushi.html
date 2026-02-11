@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本格江戸前寿司 </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍣 寿司 注文票</h1>
+        <p>一貫入魂。お好みのネタをお選びください。</p>
+    </header>
+
+    <main>
+        <form id="order-form">
+            <div class="sushi-grid">
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/maguro.png" alt="マグロ"></div>
+                    <div class="item-info"><label>マグロ</label><p class="price">¥150</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="150" data-name="マグロ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/salmon.png" alt="サーモン"></div>
+                    <div class="item-info"><label>サーモン</label><p class="price">¥120</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="120" data-name="サーモン" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/ebi.png" alt="エビ"></div>
+                    <div class="item-info"><label>エビ</label><p class="price">¥100</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="100" data-name="エビ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/ikura.png" alt="イクラ"></div>
+                    <div class="item-info"><label>イクラ</label><p class="price">¥200</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="200" data-name="イクラ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/hamachi.png" alt="ハマチ"></div>
+                    <div class="item-info"><label>ハマチ</label><p class="price">¥180</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="180" data-name="ハマチ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/tako.png" alt="タコ"></div>
+                    <div class="item-info"><label>タコ</label><p class="price">¥110</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="110" data-name="タコ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/aji.png" alt="アジ"></div>
+                    <div class="item-info"><label>アジ</label><p class="price">¥130</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="130" data-name="アジ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/hotate.png" alt="ホタテ"></div>
+                    <div class="item-info"><label>ホタテ</label><p class="price">¥220</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="220" data-name="ホタテ" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/anago.png" alt="穴子"></div>
+                    <div class="item-info"><label>穴子</label><p class="price">¥250</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="250" data-name="穴子" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/tamago.png" alt="玉子"></div>
+                    <div class="item-info"><label>玉子</label><p class="price">¥80</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="80" data-name="玉子" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/kappamaki.png" alt="かっぱ巻き"></div>
+                    <div class="item-info"><label>かっぱ巻き</label><p class="price">¥100</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="100" data-name="かっぱ巻き" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="sushi-item">
+                    <div class="img-wrapper"><img src="images/tekkamaki.png" alt="鉄火巻き"></div>
+                    <div class="item-info"><label>鉄火巻き</label><p class="price">¥170</p></div>
+                    <div class="controls">
+                        <button type="button" class="btn-qty minus" data-type="minus">−</button>
+                        <input type="number" class="quantity" data-price="170" data-name="鉄火巻き" value="0" min="0" readonly>
+                        <button type="button" class="btn-qty plus" data-type="plus">+</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <footer id="order-summary">
+        <div class="summary-container">
+            <div class="total-box">
+                <span class="label">合計金額</span>
+                <span class="amount"><span id="total-amount">0</span><small>円</small></span>
+            </div>
+            <div class="action-btns">
+                <button type="button" id="reset-button" class="btn-reset">リセット</button>
+                <button type="button" id="confirm-button" class="btn-confirm" disabled>注文を確定する</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="order.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>MENU | THE ROASTERY</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 80px; }
+        .menu-category { font-family: 'Montserrat'; border-bottom: 1px solid var(--accent-color); margin-bottom: 30px; padding-bottom: 10px; }
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 0.95rem; }
+        .menu-item dt { position: relative; flex: 1; }
+        .menu-item dt::after { content: ""; position: absolute; bottom: 6px; margin-left: 10px; width: 70%; border-bottom: 1px dotted #ccc; }
+        .menu-item dd { font-family: 'Montserrat'; font-weight: 700; color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header><div class="logo">THE ROASTERY</div><nav><ul><li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="menu.html">MENU</a></li><li><a href="contact.html">CONTACT</a></li></ul></nav></header>
+    <section>
+        <div class="section-title"><h2>MENU</h2><p>お品書き</p></div>
+        <div class="menu-grid">
+            <div class="menu-section">
+                <h3 class="menu-category">COFFEE</h3>
+                <dl class="menu-item"><dt>ハンドドリップ</dt><dd>¥550</dd></dl>
+                <dl class="menu-item"><dt>カフェラテ</dt><dd>¥650</dd></dl>
+            </div>
+            <div class="menu-section">
+                <h3 class="menu-category">DESSERT</h3>
+                <dl class="menu-item"><dt>カスタードプリン</dt><dd>¥500</dd></dl>
+                <dl class="menu-item"><dt>ベイクドチーズケーキ</dt><dd>¥650</dd></dl>
+            </div>
+        </div>
+    </section>
+    <footer><p>&copy; 2026 THE ROASTERY</p></footer>
+</body>
+</html>
